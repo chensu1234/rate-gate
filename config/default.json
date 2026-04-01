@@ -1,0 +1,52 @@
+{
+  "name": "rate-gate",
+  "version": "1.0.0",
+  
+  "rateLimiters": {
+    "default": {
+      "type": "token-bucket",
+      "capacity": 100,
+      "refillRate": 10
+    },
+    "api:primary": {
+      "type": "token-bucket",
+      "capacity": 1000,
+      "refillRate": 100
+    },
+    "api:secondary": {
+      "type": "token-bucket",
+      "capacity": 100,
+      "refillRate": 10
+    },
+    "user:free": {
+      "type": "token-bucket",
+      "capacity": 10,
+      "refillRate": 1
+    },
+    "user:premium": {
+      "type": "token-bucket",
+      "capacity": 1000,
+      "refillRate": 100
+    }
+  },
+  
+  "redis": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 6379,
+    "password": "",
+    "db": 0
+  },
+  
+  "monitoring": {
+    "enabled": true,
+    "refreshRate": 1000,
+    "historyLength": 60
+  },
+  
+  "alerting": {
+    "enabled": false,
+    "threshold": 0.9,
+    "channels": []
+  }
+}
